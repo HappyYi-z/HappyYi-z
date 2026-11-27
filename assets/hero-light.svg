@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="212" viewBox="0 0 860 212" role="img" aria-label="Yi Zhang — GitHub Profile">
+  <defs>
+    <clipPath id="hero-clip">
+      <rect width="860" height="212" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#hero-clip)">
+    <!-- Apple Bento Surface -->
+    <rect x="0.5" y="0.5" width="859" height="211" rx="20" fill="#F5F5F7" stroke="#E5E5EA" stroke-width="1"/>
+
+    <!-- Eyebrow Row -->
+    <circle cx="38" cy="34" r="3.5" fill="#34C759"/>
+    <text x="50" y="38" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" font-weight="600" letter-spacing="1.1" fill="#86868B">SUN YAT-SEN UNIVERSITY · GUANGZHOU</text>
+
+    <!-- Top-right Website Pill -->
+    <g transform="translate(710, 20)">
+      <rect width="118" height="28" rx="14" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1"/>
+      <text x="59.0" y="18.2" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12" font-weight="500" fill="#0066CC">zhangyi.online ↗</text>
+    </g>
+
+    <!-- Primary Display Title -->
+    <text x="32" y="84" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="32" font-weight="700" letter-spacing="-0.8" fill="#1D1D1F">Yi Zhang</text>
+    <text x="172" y="83" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="14" font-weight="400" fill="#86868B">@HappyYi-z</text>
+
+    <!-- Subtitle & Education -->
+    <text x="32" y="112" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15.5" font-weight="500" letter-spacing="-0.2" fill="#1D1D1F">AI Agents · Multimodal Reasoning · Full-Stack Systems</text>
+    <text x="32" y="135" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#6E6E73">B.S. Undergraduate (2025 – 2029) · Building practical agentic systems &amp; clean web interfaces</text>
+
+    <!-- Tech Stack Pills -->
+    
+            <g transform="translate(32, 152)">
+              <rect width="79" height="30" rx="15" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1"/>
+              <circle cx="15" cy="15" r="4" fill="#3572A5"/>
+              <text x="26" y="19.5" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1D1D1F">Python</text>
+            </g>
+            <g transform="translate(121, 152)">
+              <rect width="102" height="30" rx="15" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1"/>
+              <circle cx="15" cy="15" r="4" fill="#3178C6"/>
+              <text x="26" y="19.5" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1D1D1F">TypeScript</text>
+            </g>
+            <g transform="translate(233, 152)">
+              <rect width="79" height="30" rx="15" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1"/>
+              <circle cx="15" cy="15" r="4" fill="#1D1D1F"/>
+              <text x="26" y="19.5" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1D1D1F">Next.js</text>
+            </g>
+            <g transform="translate(322, 152)">
+              <rect width="72" height="30" rx="15" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1"/>
+              <circle cx="15" cy="15" r="4" fill="#0EA5E9"/>
+              <text x="26" y="19.5" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1D1D1F">React</text>
+            </g>
+            <g transform="translate(404, 152)">
+              <rect width="102" height="30" rx="15" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1"/>
+              <circle cx="15" cy="15" r="4" fill="#10B981"/>
+              <text x="26" y="19.5" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1D1D1F">LangGraph</text>
+            </g>
+            <g transform="translate(516, 152)">
+              <rect width="92" height="30" rx="15" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1"/>
+              <circle cx="15" cy="15" r="4" fill="#0066CC"/>
+              <text x="26" y="19.5" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1D1D1F">AI Agents</text>
+            </g>
+  </g>
+</svg>

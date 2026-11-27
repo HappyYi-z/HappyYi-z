@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yi Zhang — GitHub Profile Local Preview</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #0066cc;
+      --btn-bg: #f5f5f7;
+    }
+    html.dark {
+      --bg: #0d1117;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2997ff;
+      --btn-bg: #161b22;
+    }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .toolbar {
+      max-width: 896px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .readme-box {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    .readme-header {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stack img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .snake-placeholder {
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0 16px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--btn-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>本地预览（模拟 GitHub Profile README 容器）</span>
+    <button id="toggle">切换深色 / 浅色模式</button>
+  </div>
+
+  <div class="readme-box">
+    <div class="readme-header">HappyYi-z / README.md</div>
+    <div class="stack">
+      <img id="hero-img" src="./assets/hero-light.svg" alt="Hero Card" />
+      <img id="bento-img" src="./assets/bento-light.svg" alt="Bento Stats" />
+      <div class="snake-placeholder">
+        🐍 <strong>Apple-Blue 贪吃蛇贡献图占位区</strong><br />
+        推送到 <code>HappyYi-z/HappyYi-z</code> 并运行 GitHub Actions 后，将自动从 <code>output</code> 分支渲染动态贪吃蛇 SVG。
+      </div>
+    </div>
+
+    <hr />
+    <ul>
+      <li><strong>Focus</strong> — Multi-agent orchestration, long-document multimodal reasoning, and minimalist web engineering.</li>
+      <li><strong>Building</strong> — <a href="https://github.com/HappyYi-z/ZoomDoc-Agent"><code>ZoomDoc-Agent</code></a> (multi-agent visual reasoning runtime) · <a href="https://github.com/HappyYi-z/personal-steward-agent"><code>personal-steward-agent</code></a> (multimodal travel &amp; expense steward) · <a href="https://zhangyi.online"><code>zhangyi.online</code></a>.</li>
+      <li><strong>Contact</strong> — <a href="https://zhangyi.online">zhangyi.online</a> · <code>zhangy2935@mail2.sysu.edu.cn</code></li>
+    </ul>
+  </div>
+
+  <script>
+    const btn = document.getElementById("toggle");
+    const hero = document.getElementById("hero-img");
+    const bento = document.getElementById("bento-img");
+    btn.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      hero.src = isDark ? "./assets/hero-dark.svg" : "./assets/hero-light.svg";
+      bento.src = isDark ? "./assets/bento-dark.svg" : "./assets/bento-light.svg";
+    });
+  </script>
+</body>
+</html>

@@ -53,7 +53,7 @@
     <!-- Footer Metadata -->
     <line x1="24" y1="178" x2="398" y2="178" stroke="#E5E5EA" stroke-width="1"/>
     <text x="24" y="197" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#86868B">Source: GitHub REST API</text>
-    <text x="398" y="197" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#86868B">Synced 2026-11-28</text>
+    <text x="398" y="197" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#86868B">Synced 2026-11-29</text>
   </g>
 
   <!-- RIGHT CARD: Engineering Activity -->
@@ -67,7 +67,7 @@
       <text x="0" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#1D1D1F">89</text>
       <text x="0" y="38" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" fill="#86868B">Contributions</text>
 
-      <text x="132" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#1D1D1F">26</text>
+      <text x="132" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#1D1D1F">25</text>
       <text x="132" y="38" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" fill="#86868B">Active Days</text>
 
       <text x="260" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#1D1D1F">4</text>
@@ -78,10 +78,10 @@
     <line x1="24" y1="178" x2="398" y2="178" stroke="#E5E5EA" stroke-width="1"/>
 
     <!-- Smooth Sparkline -->
-    <path d="M 24.0 174.0 C 28.2 174.0, 40.6 174.0, 48.9 174.0 C 57.2 174.0, 65.6 174.0, 73.9 174.0 C 82.2 174.0, 90.5 174.0, 98.8 174.0 C 107.1 174.0, 115.4 174.0, 123.7 174.0 C 132.0 174.0, 140.4 174.0, 148.7 174.0 C 157.0 174.0, 165.3 174.0, 173.6 174.0 C 181.9 174.0, 190.2 174.0, 198.5 174.0 C 206.8 174.0, 215.2 174.0, 223.5 174.0 C 231.8 174.0, 240.1 174.0, 248.4 174.0 C 256.7 174.0, 265.0 174.0, 273.3 174.0 C 281.6 174.0, 290.0 178.0, 298.3 174.0 C 306.6 169.1, 314.9 145.4, 323.2 144.8 C 331.5 144.2, 339.8 175.8, 348.1 170.4 C 356.4 164.9, 364.8 119.9, 373.1 112.0 C 381.4 108.0, 393.8 121.1, 398.0 122.9 L 398.0 178.0 L 24.0 178.0 Z" fill="url(#spark-grad-light)"/>
-    <path d="M 24.0 174.0 C 28.2 174.0, 40.6 174.0, 48.9 174.0 C 57.2 174.0, 65.6 174.0, 73.9 174.0 C 82.2 174.0, 90.5 174.0, 98.8 174.0 C 107.1 174.0, 115.4 174.0, 123.7 174.0 C 132.0 174.0, 140.4 174.0, 148.7 174.0 C 157.0 174.0, 165.3 174.0, 173.6 174.0 C 181.9 174.0, 190.2 174.0, 198.5 174.0 C 206.8 174.0, 215.2 174.0, 223.5 174.0 C 231.8 174.0, 240.1 174.0, 248.4 174.0 C 256.7 174.0, 265.0 174.0, 273.3 174.0 C 281.6 174.0, 290.0 178.0, 298.3 174.0 C 306.6 169.1, 314.9 145.4, 323.2 144.8 C 331.5 144.2, 339.8 175.8, 348.1 170.4 C 356.4 164.9, 364.8 119.9, 373.1 112.0 C 381.4 108.0, 393.8 121.1, 398.0 122.9" fill="none" stroke="#0066CC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="398.0" cy="122.9" r="4" fill="#0066CC"/>
-    <circle cx="398.0" cy="122.9" r="7.5" fill="#0066CC" opacity="0.22"/>
+    <path d="M 24.0 174.0 C 28.2 174.0, 40.6 174.0, 48.9 174.0 C 57.2 174.0, 65.6 174.0, 73.9 174.0 C 82.2 174.0, 90.5 174.0, 98.8 174.0 C 107.1 174.0, 115.4 174.0, 123.7 174.0 C 132.0 174.0, 140.4 174.0, 148.7 174.0 C 157.0 174.0, 165.3 174.0, 173.6 174.0 C 181.9 174.0, 190.2 174.0, 198.5 174.0 C 206.8 174.0, 215.2 174.0, 223.5 174.0 C 231.8 174.0, 240.1 174.0, 248.4 174.0 C 256.7 174.0, 265.0 178.0, 273.3 174.0 C 281.6 169.1, 290.0 145.4, 298.3 144.8 C 306.6 144.2, 314.9 175.8, 323.2 170.4 C 331.5 164.9, 339.8 119.9, 348.1 112.0 C 356.4 108.0, 364.8 112.6, 373.1 122.9 C 381.4 133.3, 393.8 165.5, 398.0 174.0 L 398.0 178.0 L 24.0 178.0 Z" fill="url(#spark-grad-light)"/>
+    <path d="M 24.0 174.0 C 28.2 174.0, 40.6 174.0, 48.9 174.0 C 57.2 174.0, 65.6 174.0, 73.9 174.0 C 82.2 174.0, 90.5 174.0, 98.8 174.0 C 107.1 174.0, 115.4 174.0, 123.7 174.0 C 132.0 174.0, 140.4 174.0, 148.7 174.0 C 157.0 174.0, 165.3 174.0, 173.6 174.0 C 181.9 174.0, 190.2 174.0, 198.5 174.0 C 206.8 174.0, 215.2 174.0, 223.5 174.0 C 231.8 174.0, 240.1 174.0, 248.4 174.0 C 256.7 174.0, 265.0 178.0, 273.3 174.0 C 281.6 169.1, 290.0 145.4, 298.3 144.8 C 306.6 144.2, 314.9 175.8, 323.2 170.4 C 331.5 164.9, 339.8 119.9, 348.1 112.0 C 356.4 108.0, 364.8 112.6, 373.1 122.9 C 381.4 133.3, 393.8 165.5, 398.0 174.0" fill="none" stroke="#0066CC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="398.0" cy="174.0" r="4" fill="#0066CC"/>
+    <circle cx="398.0" cy="174.0" r="7.5" fill="#0066CC" opacity="0.22"/>
 
     <!-- Footer Metadata -->
     <text x="24" y="197" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#86868B">Weekly commit &amp; push cadence</text>

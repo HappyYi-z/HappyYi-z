@@ -130,18 +130,17 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, Any]:
     events: list[dict[str, Any]] = []
 
     def _get_repos() -> list[dict[str, Any]]:
+        # Repo data is the backbone of the cards: fail the run instead of publishing
+        # placeholder numbers when GitHub is unreachable or the token is rejected.
         try:
             return _github_request(
                 f"https://api.github.com/users/{username}/repos?per_page=100&type=owner&sort=updated",
                 token=token,
             )
         except Exception as exc:
-            print(f"[warn] Failed to fetch repos: {exc}", flush=True)
-            return []
+            raise RuntimeError(f"Failed to fetch repos for {username}: {exc}") from exc
 
     def _get_events() -> list[dict[str, Any]]:
-        if token:
-            return []
         try:
             return _github_request(
                 f"https://api.github.com/users/{username}/events/public?per_page=100",
@@ -185,11 +184,6 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, Any]:
             for per_repo_langs in pool.map(_fetch_repo_langs, own_repos):
                 for lang, size in per_repo_langs.items():
                     lang_bytes[lang] = lang_bytes.get(lang, 0) + int(size)
-
-    # Fallback if API failed completely
-    if not lang_bytes:
-        lang_bytes = {"Python": 68, "TypeScript": 26, "CSS": 6}
-        lang_repo_counts = {"Python": 2, "TypeScript": 1}
 
     total_bytes = sum(lang_bytes.values()) or 1
     sorted_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)
@@ -247,32 +241,34 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, Any]:
         except Exception as exc:
             print(f"[warn] GraphQL contribution fetch failed: {exc}")
 
-    if not weekly_series:
-        # Fallback: inspect recent public events to build a 12-week cadence
-        if events:
-            now = dt.datetime.now(dt.timezone.utc)
-            buckets = [0] * 12
-            event_days: set[str] = set()
-            for ev in events:
-                created = ev.get("created_at")
-                if not created:
-                    continue
+    if not weekly_series and events:
+        # Fallback: inspect recent public events to build a real 16-week cadence
+        # (same length as the GraphQL series, so the sparkline has a consistent scale).
+        now = dt.datetime.now(dt.timezone.utc)
+        buckets = [0] * 16
+        event_days: set[str] = set()
+        for ev in events:
+            created = ev.get("created_at")
+            if not created:
+                continue
+            try:
                 ts = dt.datetime.strptime(created, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-                delta_days = (now - ts).days
-                if 0 <= delta_days < 84:
-                    week_idx = 11 - (delta_days // 7)
-                    weight = 1
-                    if ev.get("type") == "PushEvent":
-                        weight = max(1, len(ev.get("payload", {}).get("commits", [])))
-                    buckets[week_idx] += weight
-                    event_days.add(ts.strftime("%Y-%m-%d"))
+            except ValueError:
+                continue
+            delta_days = (now - ts).days
+            if 0 <= delta_days < 112:
+                week_idx = 15 - (delta_days // 7)
+                weight = 1
+                if ev.get("type") == "PushEvent":
+                    weight = max(1, len(ev.get("payload", {}).get("commits", [])))
+                buckets[week_idx] += weight
+                event_days.add(ts.strftime("%Y-%m-%d"))
+        if any(buckets):
             weekly_series = buckets
             total_contributions = sum(buckets)
             active_days = len(event_days)
-        else:
-            weekly_series = [1, 2, 1, 3, 2, 4, 3, 5, 4, 6, 5, 7]
-            total_contributions = sum(weekly_series)
-            active_days = 12
+    # When neither source yields real activity, weekly_series stays empty;
+    # main() refuses to overwrite good cards with an unavailable state.
 
     return {
         "repo_count": len(own_repos),
@@ -327,6 +323,9 @@ def render_hero_svg(theme_name: str) -> str:
     site_pill_w = round(_approx_text_width(f"{site_label} ↗", 6.6) + 28)
     site_pill_x = w - 32 - site_pill_w
 
+    # Place the handle right after the display name instead of a hardcoded x.
+    handle_x = round(32 + _approx_text_width(CONFIG["display_name"], 17.5) + 14)
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{_esc(CONFIG['display_name'])} — GitHub Profile">
   <defs>
     <clipPath id="hero-clip">
@@ -350,7 +349,7 @@ def render_hero_svg(theme_name: str) -> str:
 
     <!-- Primary Display Title -->
     <text x="32" y="84" font-family='{FONT_SANS}' font-size="32" font-weight="700" letter-spacing="-0.8" fill="{t['text_primary']}">{_esc(CONFIG['display_name'])}</text>
-    <text x="172" y="83" font-family='{FONT_MONO}' font-size="14" font-weight="400" fill="{t['text_tertiary']}">{_esc(CONFIG['handle'])}</text>
+    <text x="{handle_x}" y="83" font-family='{FONT_MONO}' font-size="14" font-weight="400" fill="{t['text_tertiary']}">{_esc(CONFIG['handle'])}</text>
 
     <!-- Subtitle & Education -->
     <text x="32" y="112" font-family='{FONT_SANS}' font-size="15.5" font-weight="500" letter-spacing="-0.2" fill="{t['text_primary']}">{_esc(CONFIG['tagline'])}</text>
@@ -403,63 +402,38 @@ def render_bento_svg(theme_name: str, stats: dict[str, Any]) -> str:
     # --- Left Card: Code Distribution (Apple Storage Bar style) ---
     bar_x, bar_y, bar_w, bar_h = 24, 62, card_w - 48, 10
     langs = stats["languages"]
-    bar_segments: list[str] = []
-    seg_x = float(bar_x)
-    total_pct = sum(l["pct"] for l in langs) or 100.0
-    for idx, lang in enumerate(langs):
-        seg_w = (lang["pct"] / total_pct) * bar_w
-        if idx == len(langs) - 1:
-            seg_w = max(0.0, bar_x + bar_w - seg_x)
-        if seg_w > 0.5:
-            bar_segments.append(
-                f'<rect x="{seg_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" fill="{lang["color"]}"/>'
-            )
-        seg_x += seg_w
+    repo_val = stats["repo_count"]
 
-    legend_items: list[str] = []
-    for idx, lang in enumerate(langs[:6]):
-        col = idx % 2
-        row = idx // 2
-        lx = 24 + col * 192
-        ly = 98 + row * 28
-        legend_items.append(
-            f'''
+    if langs:
+        bar_segments: list[str] = []
+        seg_x = float(bar_x)
+        total_pct = sum(l["pct"] for l in langs) or 100.0
+        for idx, lang in enumerate(langs):
+            seg_w = (lang["pct"] / total_pct) * bar_w
+            if idx == len(langs) - 1:
+                seg_w = max(0.0, bar_x + bar_w - seg_x)
+            if seg_w > 0.5:
+                bar_segments.append(
+                    f'<rect x="{seg_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" fill="{lang["color"]}"/>'
+                )
+            seg_x += seg_w
+
+        legend_items: list[str] = []
+        for idx, lang in enumerate(langs[:6]):
+            col = idx % 2
+            row = idx // 2
+            lx = 24 + col * 192
+            ly = 98 + row * 28
+            legend_items.append(
+                f'''
             <g transform="translate({lx}, {ly})">
               <circle cx="5" cy="-4" r="4" fill="{lang['color']}"/>
               <text x="16" y="0" font-family='{FONT_SANS}' font-size="12.5" font-weight="500" fill="{t['text_primary']}">{_esc(lang['name'])}</text>
               <text x="176" y="0" text-anchor="end" font-family='{FONT_MONO}' font-size="11.5" fill="{t['text_secondary']}">{lang['pct']:.1f}%</text>
             </g>'''
-        )
+            )
 
-    # --- Right Card: Engineering Telemetry + Activity Sparkline ---
-    rx = card_w + gap
-    series = stats["weekly_series"]
-    chart_x, chart_y, chart_w, chart_h = 24, 108, card_w - 48, 70
-    line_d, area_d, pts = _smooth_sparkline_paths(series, chart_x, chart_y, chart_w, chart_h)
-    last_x, last_y = pts[-1]
-
-    contrib_val = stats["total_contributions"]
-    repo_val = stats["repo_count"]
-    active_val = stats["active_days"]
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Activity &amp; Language Overview">
-  <defs>
-    <clipPath id="storage-bar-clip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
-    </clipPath>
-    <linearGradient id="spark-grad-{theme_name}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t['spark_fill_top']}" stop-opacity="{t['spark_fill_top_opacity']}"/>
-      <stop offset="100%" stop-color="{t['spark_fill_top']}" stop-opacity="{t['spark_fill_bottom_opacity']}"/>
-    </linearGradient>
-  </defs>
-
-  <!-- LEFT CARD: Code Distribution -->
-  <g>
-    <rect x="0.5" y="0.5" width="{card_w - 1}" height="{h - 1}" rx="20" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
-    <text x="24" y="34" font-family='{FONT_SANS}' font-size="14" font-weight="600" letter-spacing="-0.2" fill="{t['text_primary']}">Code Distribution</text>
-    <text x="{card_w - 24}" y="34" text-anchor="end" font-family='{FONT_MONO}' font-size="11.5" fill="{t['text_tertiary']}">{repo_val} public repos</text>
-    <text x="24" y="51" font-family='{FONT_SANS}' font-size="11.5" fill="{t['text_tertiary']}">Weighted by codebase size across owned repositories</text>
-
+        distribution_body = f'''
     <!-- Apple Storage-Style Bar -->
     <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{t['track_bg']}"/>
     <g clip-path="url(#storage-bar-clip)">
@@ -467,20 +441,22 @@ def render_bento_svg(theme_name: str, stats: dict[str, Any]) -> str:
     </g>
 
     <!-- 2-Column Legend -->
-    {''.join(legend_items)}
+    {''.join(legend_items)}'''
+    else:
+        distribution_body = f'''
+    <text x="{card_w / 2:.0f}" y="126" text-anchor="middle" font-family='{FONT_SANS}' font-size="12.5" fill="{t['text_secondary']}">Language data unavailable</text>'''
 
-    <!-- Footer Metadata -->
-    <line x1="24" y1="178" x2="{card_w - 24}" y2="178" stroke="{t['grid_line']}" stroke-width="1"/>
-    <text x="24" y="197" font-family='{FONT_MONO}' font-size="10.5" fill="{t['text_tertiary']}">Source: GitHub REST API</text>
-    <text x="{card_w - 24}" y="197" text-anchor="end" font-family='{FONT_MONO}' font-size="10.5" fill="{t['text_tertiary']}">Synced {stats['updated_at']}</text>
-  </g>
+    # --- Right Card: Engineering Telemetry + Activity Sparkline ---
+    rx = card_w + gap
+    series = stats["weekly_series"]
+    chart_x, chart_y, chart_w, chart_h = 24, 108, card_w - 48, 70
 
-  <!-- RIGHT CARD: Engineering Activity -->
-  <g transform="translate({rx}, 0)">
-    <rect x="0.5" y="0.5" width="{card_w - 1}" height="{h - 1}" rx="20" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
-    <text x="24" y="34" font-family='{FONT_SANS}' font-size="14" font-weight="600" letter-spacing="-0.2" fill="{t['text_primary']}">Engineering Activity</text>
-    <text x="{card_w - 24}" y="34" text-anchor="end" font-family='{FONT_MONO}' font-size="11.5" fill="{t['accent']}">Recent Cadence</text>
-
+    if series:
+        line_d, area_d, pts = _smooth_sparkline_paths(series, chart_x, chart_y, chart_w, chart_h)
+        last_x, last_y = pts[-1]
+        contrib_val = stats["total_contributions"]
+        active_val = stats["active_days"]
+        activity_body = f'''
     <!-- KPI Row -->
     <g transform="translate(24, 52)">
       <text x="0" y="22" font-family='{FONT_SANS}' font-size="22" font-weight="700" letter-spacing="-0.6" fill="{t['text_primary']}">{contrib_val}</text>
@@ -500,7 +476,45 @@ def render_bento_svg(theme_name: str, stats: dict[str, Any]) -> str:
     <path d="{area_d}" fill="url(#spark-grad-{theme_name})"/>
     <path d="{line_d}" fill="none" stroke="{t['accent']}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="4" fill="{t['accent']}"/>
-    <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="7.5" fill="{t['accent']}" opacity="0.22"/>
+    <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="7.5" fill="{t['accent']}" opacity="0.22"/>'''
+    else:
+        activity_body = f'''
+    <!-- Subtle Baseline Grid -->
+    <line x1="{chart_x}" y1="{chart_y + chart_h}" x2="{chart_x + chart_w}" y2="{chart_y + chart_h}" stroke="{t['grid_line']}" stroke-width="1"/>
+
+    <text x="{card_w / 2:.0f}" y="150" text-anchor="middle" font-family='{FONT_SANS}' font-size="12.5" fill="{t['text_secondary']}">Activity data unavailable</text>'''
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Activity &amp; Language Overview">
+  <defs>
+    <clipPath id="storage-bar-clip">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
+    </clipPath>
+    <linearGradient id="spark-grad-{theme_name}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['spark_fill_top']}" stop-opacity="{t['spark_fill_top_opacity']}"/>
+      <stop offset="100%" stop-color="{t['spark_fill_top']}" stop-opacity="{t['spark_fill_bottom_opacity']}"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT CARD: Code Distribution -->
+  <g>
+    <rect x="0.5" y="0.5" width="{card_w - 1}" height="{h - 1}" rx="20" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
+    <text x="24" y="34" font-family='{FONT_SANS}' font-size="14" font-weight="600" letter-spacing="-0.2" fill="{t['text_primary']}">Code Distribution</text>
+    <text x="{card_w - 24}" y="34" text-anchor="end" font-family='{FONT_MONO}' font-size="11.5" fill="{t['text_tertiary']}">{repo_val} public repos</text>
+    <text x="24" y="51" font-family='{FONT_SANS}' font-size="11.5" fill="{t['text_tertiary']}">Weighted by codebase size across owned repositories</text>
+    {distribution_body}
+
+    <!-- Footer Metadata -->
+    <line x1="24" y1="178" x2="{card_w - 24}" y2="178" stroke="{t['grid_line']}" stroke-width="1"/>
+    <text x="24" y="197" font-family='{FONT_MONO}' font-size="10.5" fill="{t['text_tertiary']}">Source: GitHub REST API</text>
+    <text x="{card_w - 24}" y="197" text-anchor="end" font-family='{FONT_MONO}' font-size="10.5" fill="{t['text_tertiary']}">Synced {stats['updated_at']}</text>
+  </g>
+
+  <!-- RIGHT CARD: Engineering Activity -->
+  <g transform="translate({rx}, 0)">
+    <rect x="0.5" y="0.5" width="{card_w - 1}" height="{h - 1}" rx="20" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
+    <text x="24" y="34" font-family='{FONT_SANS}' font-size="14" font-weight="600" letter-spacing="-0.2" fill="{t['text_primary']}">Engineering Activity</text>
+    <text x="{card_w - 24}" y="34" text-anchor="end" font-family='{FONT_MONO}' font-size="11.5" fill="{t['accent']}">Recent Cadence</text>
+    {activity_body}
 
     <!-- Footer Metadata -->
     <text x="24" y="197" font-family='{FONT_MONO}' font-size="10.5" fill="{t['text_tertiary']}">Weekly commit &amp; push cadence</text>
@@ -517,6 +531,16 @@ def main() -> None:
 
     token = os.getenv("GITHUB_TOKEN") or None
     stats = fetch_github_stats(CONFIG["username"], token)
+
+    # Never overwrite published cards with missing/placeholder data: exit non-zero so
+    # the workflow fails visibly and the last good SVGs stay in the repository.
+    missing = [
+        label
+        for label, key in (("languages", "languages"), ("activity", "weekly_series"))
+        if not stats[key]
+    ]
+    if missing:
+        raise SystemExit(f"[error] Incomplete GitHub stats ({', '.join(missing)}); keeping existing SVGs.")
 
     for theme in ("light", "dark"):
         (assets_dir / f"hero-{theme}.svg").write_text(render_hero_svg(theme), encoding="utf-8")

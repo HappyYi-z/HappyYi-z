@@ -13,13 +13,13 @@
   <g>
     <rect x="0.5" y="0.5" width="421" height="213" rx="20" fill="#161617" stroke="#2C2C2E" stroke-width="1"/>
     <text x="24" y="34" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="600" letter-spacing="-0.2" fill="#F5F5F7">Code Distribution</text>
-    <text x="398" y="34" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#86868B">4 public repos</text>
+    <text x="398" y="34" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#86868B">5 public repos</text>
     <text x="24" y="51" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#86868B">Weighted by codebase size across owned repositories</text>
-
+    
     <!-- Apple Storage-Style Bar -->
     <rect x="24" y="62" width="374" height="10" rx="5" fill="#2C2C2E"/>
     <g clip-path="url(#storage-bar-clip)">
-      <rect x="24.0" y="62" width="291.7" height="10" fill="#3572A5"/><rect x="315.7" y="62" width="64.3" height="10" fill="#3178C6"/><rect x="380.0" y="62" width="12.3" height="10" fill="#E34C26"/><rect x="392.4" y="62" width="4.9" height="10" fill="#6366F1"/><rect x="397.3" y="62" width="0.7" height="10" fill="#86868B"/>
+      <rect x="24.0" y="62" width="179.9" height="10" fill="#3572A5"/><rect x="203.9" y="62" width="178.4" height="10" fill="#3178C6"/><rect x="382.3" y="62" width="7.5" height="10" fill="#E34C26"/><rect x="389.8" y="62" width="4.9" height="10" fill="#EAB308"/><rect x="394.6" y="62" width="3.0" height="10" fill="#6366F1"/>
     </g>
 
     <!-- 2-Column Legend -->
@@ -27,33 +27,38 @@
             <g transform="translate(24, 98)">
               <circle cx="5" cy="-4" r="4" fill="#3572A5"/>
               <text x="16" y="0" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#F5F5F7">Python</text>
-              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">78.0%</text>
+              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">48.1%</text>
             </g>
             <g transform="translate(216, 98)">
               <circle cx="5" cy="-4" r="4" fill="#3178C6"/>
               <text x="16" y="0" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#F5F5F7">TypeScript</text>
-              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">17.2%</text>
+              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">47.7%</text>
             </g>
             <g transform="translate(24, 126)">
               <circle cx="5" cy="-4" r="4" fill="#E34C26"/>
               <text x="16" y="0" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#F5F5F7">HTML</text>
-              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">3.3%</text>
+              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">2.0%</text>
             </g>
             <g transform="translate(216, 126)">
-              <circle cx="5" cy="-4" r="4" fill="#6366F1"/>
-              <text x="16" y="0" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#F5F5F7">CSS</text>
+              <circle cx="5" cy="-4" r="4" fill="#EAB308"/>
+              <text x="16" y="0" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#F5F5F7">JavaScript</text>
               <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">1.3%</text>
             </g>
             <g transform="translate(24, 154)">
+              <circle cx="5" cy="-4" r="4" fill="#6366F1"/>
+              <text x="16" y="0" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#F5F5F7">CSS</text>
+              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">0.8%</text>
+            </g>
+            <g transform="translate(216, 154)">
               <circle cx="5" cy="-4" r="4" fill="#86868B"/>
-              <text x="16" y="0" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#F5F5F7">TeX</text>
-              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">0.2%</text>
+              <text x="16" y="0" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" font-weight="500" fill="#F5F5F7">Other</text>
+              <text x="176" y="0" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#A1A1A6">0.1%</text>
             </g>
 
     <!-- Footer Metadata -->
     <line x1="24" y1="178" x2="398" y2="178" stroke="#2C2C2E" stroke-width="1"/>
     <text x="24" y="197" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#86868B">Source: GitHub REST API</text>
-    <text x="398" y="197" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#86868B">Synced 2026-12-20</text>
+    <text x="398" y="197" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#86868B">Synced 2026-12-21</text>
   </g>
 
   <!-- RIGHT CARD: Engineering Activity -->
@@ -61,16 +66,16 @@
     <rect x="0.5" y="0.5" width="421" height="213" rx="20" fill="#161617" stroke="#2C2C2E" stroke-width="1"/>
     <text x="24" y="34" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="600" letter-spacing="-0.2" fill="#F5F5F7">Engineering Activity</text>
     <text x="398" y="34" text-anchor="end" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" fill="#2997FF">Recent Cadence</text>
-
+    
     <!-- KPI Row -->
     <g transform="translate(24, 52)">
-      <text x="0" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#F5F5F7">116</text>
+      <text x="0" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#F5F5F7">127</text>
       <text x="0" y="38" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" fill="#86868B">Contributions</text>
 
-      <text x="132" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#F5F5F7">30</text>
+      <text x="132" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#F5F5F7">31</text>
       <text x="132" y="38" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" fill="#86868B">Active Days</text>
 
-      <text x="260" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#F5F5F7">4</text>
+      <text x="260" y="22" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="22" font-weight="700" letter-spacing="-0.6" fill="#F5F5F7">5</text>
       <text x="260" y="38" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" fill="#86868B">Public Repos</text>
     </g>
 
@@ -78,10 +83,10 @@
     <line x1="24" y1="178" x2="398" y2="178" stroke="#2C2C2E" stroke-width="1"/>
 
     <!-- Smooth Sparkline -->
-    <path d="M 24.0 174.0 C 28.2 174.0, 40.6 174.0, 48.9 174.0 C 57.2 174.0, 65.6 174.0, 73.9 174.0 C 82.2 174.0, 90.5 174.0, 98.8 174.0 C 107.1 174.0, 115.4 174.0, 123.7 174.0 C 132.0 174.0, 140.4 174.0, 148.7 174.0 C 157.0 174.0, 165.3 174.0, 173.6 174.0 C 181.9 174.0, 190.2 178.0, 198.5 174.0 C 206.8 169.1, 215.2 145.4, 223.5 144.8 C 231.8 144.2, 240.1 175.8, 248.4 170.4 C 256.7 164.9, 265.0 119.9, 273.3 112.0 C 281.6 108.0, 290.0 119.3, 298.3 122.9 C 306.6 126.6, 314.9 135.7, 323.2 133.9 C 331.5 132.1, 339.8 108.0, 348.1 112.0 C 356.4 118.7, 364.8 164.9, 373.1 174.0 C 381.4 178.0, 393.8 167.9, 398.0 166.7 L 398.0 178.0 L 24.0 178.0 Z" fill="url(#spark-grad-dark)"/>
-    <path d="M 24.0 174.0 C 28.2 174.0, 40.6 174.0, 48.9 174.0 C 57.2 174.0, 65.6 174.0, 73.9 174.0 C 82.2 174.0, 90.5 174.0, 98.8 174.0 C 107.1 174.0, 115.4 174.0, 123.7 174.0 C 132.0 174.0, 140.4 174.0, 148.7 174.0 C 157.0 174.0, 165.3 174.0, 173.6 174.0 C 181.9 174.0, 190.2 178.0, 198.5 174.0 C 206.8 169.1, 215.2 145.4, 223.5 144.8 C 231.8 144.2, 240.1 175.8, 248.4 170.4 C 256.7 164.9, 265.0 119.9, 273.3 112.0 C 281.6 108.0, 290.0 119.3, 298.3 122.9 C 306.6 126.6, 314.9 135.7, 323.2 133.9 C 331.5 132.1, 339.8 108.0, 348.1 112.0 C 356.4 118.7, 364.8 164.9, 373.1 174.0 C 381.4 178.0, 393.8 167.9, 398.0 166.7" fill="none" stroke="#2997FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="398.0" cy="166.7" r="4" fill="#2997FF"/>
-    <circle cx="398.0" cy="166.7" r="7.5" fill="#2997FF" opacity="0.22"/>
+    <path d="M 24.0 174.0 C 28.2 174.0, 40.6 174.0, 48.9 174.0 C 57.2 174.0, 65.6 174.0, 73.9 174.0 C 82.2 174.0, 90.5 174.0, 98.8 174.0 C 107.1 174.0, 115.4 174.0, 123.7 174.0 C 132.0 174.0, 140.4 174.0, 148.7 174.0 C 157.0 174.0, 165.3 174.0, 173.6 174.0 C 181.9 174.0, 190.2 178.0, 198.5 174.0 C 206.8 169.1, 215.2 145.4, 223.5 144.8 C 231.8 144.2, 240.1 175.8, 248.4 170.4 C 256.7 164.9, 265.0 119.9, 273.3 112.0 C 281.6 108.0, 290.0 119.3, 298.3 122.9 C 306.6 126.6, 314.9 135.7, 323.2 133.9 C 331.5 132.1, 339.8 108.0, 348.1 112.0 C 356.4 118.7, 364.8 171.6, 373.1 174.0 C 381.4 176.4, 393.8 134.5, 398.0 126.6 L 398.0 178.0 L 24.0 178.0 Z" fill="url(#spark-grad-dark)"/>
+    <path d="M 24.0 174.0 C 28.2 174.0, 40.6 174.0, 48.9 174.0 C 57.2 174.0, 65.6 174.0, 73.9 174.0 C 82.2 174.0, 90.5 174.0, 98.8 174.0 C 107.1 174.0, 115.4 174.0, 123.7 174.0 C 132.0 174.0, 140.4 174.0, 148.7 174.0 C 157.0 174.0, 165.3 174.0, 173.6 174.0 C 181.9 174.0, 190.2 178.0, 198.5 174.0 C 206.8 169.1, 215.2 145.4, 223.5 144.8 C 231.8 144.2, 240.1 175.8, 248.4 170.4 C 256.7 164.9, 265.0 119.9, 273.3 112.0 C 281.6 108.0, 290.0 119.3, 298.3 122.9 C 306.6 126.6, 314.9 135.7, 323.2 133.9 C 331.5 132.1, 339.8 108.0, 348.1 112.0 C 356.4 118.7, 364.8 171.6, 373.1 174.0 C 381.4 176.4, 393.8 134.5, 398.0 126.6" fill="none" stroke="#2997FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="398.0" cy="126.6" r="4" fill="#2997FF"/>
+    <circle cx="398.0" cy="126.6" r="7.5" fill="#2997FF" opacity="0.22"/>
 
     <!-- Footer Metadata -->
     <text x="24" y="197" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" fill="#86868B">Weekly commit &amp; push cadence</text>

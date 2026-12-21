@@ -21,7 +21,7 @@
 
     <!-- Primary Display Title -->
     <text x="32" y="84" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="32" font-weight="700" letter-spacing="-0.8" fill="#1D1D1F">Yi Zhang</text>
-    <text x="172" y="83" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="14" font-weight="400" fill="#86868B">@HappyYi-z</text>
+    <text x="169" y="83" font-family='"SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="14" font-weight="400" fill="#86868B">@HappyYi-z</text>
 
     <!-- Subtitle & Education -->
     <text x="32" y="112" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15.5" font-weight="500" letter-spacing="-0.2" fill="#1D1D1F">AI Agents · Multimodal Reasoning · Full-Stack Systems</text>
